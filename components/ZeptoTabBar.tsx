@@ -8,31 +8,70 @@ import {
   Dimensions,
 } from "react-native";
 
+// ─── Theme system ─────────────────────────────────────────────────────────────
+
+export interface ZeptoTheme {
+  primary:          string;
+  primaryLight:     string;
+  accent:           string;
+  tabActiveBg:      string;
+  tabActiveText:    string;
+  tabInactiveBg:    string;
+  tabInactiveText:  string;
+  headerBg:         string;
+  stripColor:       string;
+  badgeColor:       string;
+}
+
+export const THEMES: Record<string, ZeptoTheme> = {
+  restaurants: {
+    primary:         "#1A6B3C",
+    primaryLight:    "#E8F5EE",
+    accent:          "#25A05B",
+    tabActiveBg:     "#1A6B3C",
+    tabActiveText:   "#FFFFFF",
+    tabInactiveBg:   "#FFFFFF",
+    tabInactiveText: "#1A6B3C",
+    headerBg:        "#1A6B3C",
+    stripColor:      "#1A6B3C",
+    badgeColor:      "#25A05B",
+  },
+  grocery: {
+    primary:         "#1A3D8F",
+    primaryLight:    "#EEF2FF",
+    accent:          "#2E5FD9",
+    tabActiveBg:     "#1A3D8F",
+    tabActiveText:   "#FFFFFF",
+    tabInactiveBg:   "#FFFFFF",
+    tabInactiveText: "#1A3D8F",
+    headerBg:        "#1A3D8F",
+    stripColor:      "#1A3D8F",
+    badgeColor:      "#2E5FD9",
+  },
+};
+
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface ZeptoTab {
-  id: string;
+  id:    string;
   label: string;
-  sublabel?: string;   // stacked below label, e.g. "OFF ZONE" under "50%"
-  icon?: ReactNode;    // rendered above the label
-  brandColor?: string; // inactive text color
+  icon?: ReactNode;
 }
 
 export interface ZeptoTabBarProps {
-  tabs: ZeptoTab[];
-  activeTab: string;
-  onTabChange: (id: string) => void;
+  tabs:          ZeptoTab[];
+  activeTab:     string;
+  onTabChange:   (id: string) => void;
+  theme:         ZeptoTheme;
   containerStyle?: ViewStyle;
 }
 
-// ─── Design tokens ────────────────────────────────────────────────────────────
+// ─── Layout constants ─────────────────────────────────────────────────────────
 
-const HEADER_BG  = "#2D1B8E";
-const ACTIVE_BG  = "#4A2CA0";
+const TAB_WIDTH  = Dimensions.get("window").width * 0.50;
 const TAB_HEIGHT = 52;
 const TAB_RADIUS = 16;
 const STRIP_H    = 8;
-const TAB_WIDTH  = Dimensions.get("window").width * 0.23;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -40,10 +79,12 @@ export default function ZeptoTabBar({
   tabs,
   activeTab,
   onTabChange,
+  theme,
   containerStyle,
 }: ZeptoTabBarProps) {
   return (
-    <View style={[styles.wrapper, containerStyle]}>
+    <View style={[{ backgroundColor: theme.headerBg }, containerStyle]}>
+      {/* Tab row — 2 × 50% fills the full width, no scroll needed */}
       <View style={styles.tabRow}>
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab;
@@ -51,56 +92,66 @@ export default function ZeptoTabBar({
             <TouchableOpacity
               key={tab.id}
               onPress={() => onTabChange(tab.id)}
-              activeOpacity={0.8}
+              activeOpacity={0.85}
             >
-              <TabPill tab={tab} isActive={isActive} />
+              <TabPill tab={tab} isActive={isActive} theme={theme} />
             </TouchableOpacity>
           );
         })}
       </View>
 
-      {/* Purple strip — active tab merges into this via squared bottom corners */}
-      <View style={styles.strip} />
+      {/* Accent strip — active tab's squared bottom merges into this */}
+      <View style={[styles.strip, { backgroundColor: theme.stripColor }]} />
     </View>
   );
 }
 
 // ─── Tab Pill ─────────────────────────────────────────────────────────────────
 
-function TabPill({ tab, isActive }: { tab: ZeptoTab; isActive: boolean }) {
-  const brandColor = tab.brandColor ?? "#1F2937";
+function TabPill({
+  tab,
+  isActive,
+  theme,
+}: {
+  tab:      ZeptoTab;
+  isActive: boolean;
+  theme:    ZeptoTheme;
+}) {
+  const pillStyle = isActive
+    ? {
+        backgroundColor:         theme.tabActiveBg,
+        borderTopLeftRadius:     TAB_RADIUS,
+        borderTopRightRadius:    TAB_RADIUS,
+        borderBottomLeftRadius:  0,
+        borderBottomRightRadius: 0,
+        shadowColor:             "#000",
+        shadowOpacity:           0.18,
+        shadowRadius:            6,
+        shadowOffset:            { width: 0, height: 2 },
+        elevation:               4,
+      }
+    : {
+        backgroundColor: theme.tabInactiveBg,
+        borderRadius:    TAB_RADIUS,
+        borderWidth:     1,
+        borderColor:     "#E0E0E0",
+      };
 
   return (
-    <View style={[styles.pill, isActive ? styles.pillActive : styles.pillInactive]}>
-      {/* Optional icon above label */}
+    <View style={[styles.pill, pillStyle]}>
       {tab.icon != null && (
         <View style={styles.iconWrap}>{tab.icon}</View>
       )}
-
-      {/* Primary label */}
       <Text
         style={[
           styles.label,
-          isActive ? styles.labelActive : { color: brandColor },
-          tab.sublabel != null && styles.labelWithSub,
+          { color: isActive ? theme.tabActiveText : theme.tabInactiveText },
+          isActive && styles.labelActiveBold,
         ]}
         numberOfLines={1}
       >
         {tab.label}
       </Text>
-
-      {/* Stacked sublabel, e.g. "OFF ZONE" */}
-      {tab.sublabel != null && (
-        <Text
-          style={[
-            styles.sublabel,
-            isActive ? styles.sublabelActive : { color: brandColor },
-          ]}
-          numberOfLines={1}
-        >
-          {tab.sublabel}
-        </Text>
-      )}
     </View>
   );
 }
@@ -108,84 +159,34 @@ function TabPill({ tab, isActive }: { tab: ZeptoTab; isActive: boolean }) {
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 const styles = StyleSheet.create({
-  wrapper: {
-    backgroundColor: HEADER_BG,
-  },
-
   tabRow: {
     flexDirection: "row",
-    justifyContent: "space-evenly",
-    alignItems: "center",
   },
 
-  // ── Pill base — shared by both states ─────────────────────────────────────
   pill: {
-    width: TAB_WIDTH,
-    height: TAB_HEIGHT,
+    width:           TAB_WIDTH,
+    height:          TAB_HEIGHT,
+    alignItems:      "center",
+    justifyContent:  "center",
+    flexDirection:   "row",
+    gap:             6,
+  },
+
+  label: {
+    fontSize:      15,
+    fontWeight:    "600",
+    letterSpacing: -0.2,
+  },
+  labelActiveBold: {
+    fontWeight: "800",
+  },
+
+  iconWrap: {
     alignItems: "center",
     justifyContent: "center",
   },
 
-  // Inactive: white card, uniform border-radius on all 4 corners
-  pillInactive: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
-    borderRadius: TAB_RADIUS,
-  },
-
-  // Active: indigo fill, top corners rounded, BOTTOM corners squared
-  // so the pill bleeds seamlessly into the strip below
-  pillActive: {
-    backgroundColor: ACTIVE_BG,
-    borderTopLeftRadius: TAB_RADIUS,
-    borderTopRightRadius: TAB_RADIUS,
-    borderBottomLeftRadius: 0,
-    borderBottomRightRadius: 0,
-    // Subtle elevation so it reads "selected"
-    shadowColor: "#000",
-    shadowOpacity: 0.18,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 4,
-  },
-
-  // ── Labels ────────────────────────────────────────────────────────────────
-  label: {
-    fontSize: 14,
-    fontWeight: "600",
-    letterSpacing: -0.1,
-  },
-  // When a sublabel exists, bump the main label size for hierarchy
-  labelWithSub: {
-    fontSize: 17,
-    fontWeight: "900",
-    lineHeight: 19,
-  },
-  labelActive: {
-    color: "#FFFFFF",
-    fontWeight: "700",
-  },
-
-  sublabel: {
-    fontSize: 8,
-    fontWeight: "800",
-    letterSpacing: 1,
-    marginTop: 1,
-  },
-  sublabelActive: {
-    color: "#FFFFFF",
-  },
-
-  iconWrap: {
-    marginBottom: 3,
-    alignItems: "center",
-  },
-
-  // ── Strip ─────────────────────────────────────────────────────────────────
-  // Full-width bar, same color as active tab → zero-gap visual merge
   strip: {
     height: STRIP_H,
-    backgroundColor: ACTIVE_BG,
   },
 });
