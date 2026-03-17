@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   Dimensions,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -20,12 +19,12 @@ const TABS: ZeptoTab[] = [
   {
     id: "restaurants",
     label: "Restaurants",
-    icon: <Text style={{ fontSize: 16 }}>🍽️</Text>,
+    icon: <Text className="text-base">🍽️</Text>,
   },
   {
     id: "grocery",
     label: "Grocery",
-    icon: <Text style={{ fontSize: 16 }}>🛒</Text>,
+    icon: <Text className="text-base">🛒</Text>,
   },
 ];
 
@@ -37,43 +36,49 @@ export default function Index() {
   const theme: ZeptoTheme = THEMES[activeTab];
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: theme.headerBg }} edges={["top"]}>
+    <SafeAreaView className="flex-1" style={{ backgroundColor: theme.headerBg }} edges={["top"]}>
 
       {/* ── Themed header ── */}
-      <View style={{ backgroundColor: theme.headerBg, paddingTop: 8 }}>
+      <View className="pt-2" style={{ backgroundColor: theme.headerBg }}>
 
         {/* Delivery row */}
-        <View style={s.deliveryRow}>
-          <View style={{ flex: 1, marginRight: 12 }}>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-              <Text style={{ fontSize: 18 }}>
+        <View className="flex-row items-center justify-between px-4 mb-6">
+          <View className="flex-1 mr-3">
+            <View className="flex-row items-center gap-1">
+              <Text className="text-[18px]">
                 {activeTab === "restaurants" ? "🍽️" : "⚡"}
               </Text>
-              <Text style={{ color: "white", fontSize: 19, fontWeight: "900" }}>
+              <Text className="text-white text-[19px] font-black">
                 {activeTab === "restaurants" ? "25 minutes" : "10 minutes"}
               </Text>
             </View>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}>
-              <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, flex: 1 }} numberOfLines={1}>
+            <View className="flex-row items-center gap-1 mt-0.5">
+              <Text className="text-white/70 text-xs flex-1" numberOfLines={1}>
                 Ejipura - 7th Cross Road, Ejipura, Bangalore, ...
               </Text>
-              <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 12 }}>▾</Text>
+              <Text className="text-white/70 text-xs">▾</Text>
             </View>
           </View>
 
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View className="flex-row items-center gap-2">
             {/* Wallet */}
-            <View style={[s.walletBadge, { borderColor: "rgba(255,255,255,0.4)" }]}>
-              <View style={[s.walletIcon, { backgroundColor: "rgba(255,255,255,0.25)" }]}>
-                <Text style={{ color: "white", fontSize: 9, fontWeight: "900" }}>
+            <View
+              className="flex-row items-center border-[1.5px] rounded-full px-2.5 py-[5px] gap-[5px]"
+              style={{ borderColor: "rgba(255,255,255,0.4)" }}
+            >
+              <View
+                className="w-[18px] h-[18px] rounded items-center justify-center"
+                style={{ backgroundColor: "rgba(255,255,255,0.25)" }}
+              >
+                <Text className="text-white text-[9px] font-black">
                   {activeTab === "restaurants" ? "R" : "G"}
                 </Text>
               </View>
-              <Text style={{ color: "white", fontWeight: "700", fontSize: 12 }}>₹0</Text>
+              <Text className="text-white font-bold text-xs">₹0</Text>
             </View>
             {/* Avatar */}
-            <View style={s.avatar}>
-              <Text style={{ fontSize: 16 }}>👤</Text>
+            <View className="w-[34px] h-[34px] rounded-full bg-white/20 items-center justify-center">
+              <Text className="text-base">👤</Text>
             </View>
           </View>
         </View>
@@ -88,12 +93,21 @@ export default function Index() {
       </View>
 
       {/* ── Content area ── */}
-      <View style={{ flex: 1, backgroundColor: "#F8F9FA" }}>
+      <View className="flex-1 bg-[#F8F9FA]">
 
         {/* Search bar */}
-        <View style={[s.searchRow, { backgroundColor: theme.headerBg + "12" }]}>
-          <View style={s.searchBox}>
-            <Text style={{ fontSize: 15 }}>🔍</Text>
+        <View className="px-3.5 py-2.5" style={{ backgroundColor: "white" }}>
+          <View
+            className="flex-row items-center bg-white rounded-xl px-3 py-2.5 gap-2"
+            style={{
+              shadowColor: "#000",
+              shadowOpacity: 0.06,
+              shadowRadius: 6,
+              shadowOffset: { width: 0, height: 2 },
+              elevation: 2,
+            }}
+          >
+            <Text className="text-[15px]">🔍</Text>
             <TextInput
               placeholder={
                 activeTab === "restaurants"
@@ -101,7 +115,7 @@ export default function Index() {
                   : 'Search "milk, bread, eggs…"'
               }
               placeholderTextColor="#9CA3AF"
-              style={{ flex: 1, fontSize: 13, color: "#111827" }}
+              className="flex-1 text-[13px] text-[#111827]"
             />
           </View>
         </View>
@@ -135,46 +149,46 @@ const RESTAURANTS = [
 
 function RestaurantContent({ theme }: { theme: ZeptoTheme }) {
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
+    <ScrollView showsVerticalScrollIndicator={false} className="flex-1 bg-white">
 
       {/* Delivery banner */}
-      <View style={[s.banner, { backgroundColor: theme.primaryLight }]}>
-        <Text style={{ fontSize: 22 }}>🚀</Text>
+      <View className="flex-row items-center gap-3 m-3.5 rounded-2xl p-3.5" style={{ backgroundColor: theme.primaryLight }}>
+        <Text className="text-[22px]">🚀</Text>
         <View>
-          <Text style={{ color: theme.primary, fontWeight: "800", fontSize: 15 }}>
+          <Text className="font-extrabold text-[15px]" style={{ color: theme.primary }}>
             Delivers in 25 minutes
           </Text>
-          <Text style={{ color: theme.accent, fontSize: 12, marginTop: 1 }}>
+          <Text className="text-xs mt-[1px]" style={{ color: theme.accent }}>
             Fresh food at your doorstep
           </Text>
         </View>
       </View>
 
       {/* Category row */}
-      <View style={s.sectionHeader}>
-        <Text style={[s.sectionTitle, { color: theme.primary }]}>What's on your mind?</Text>
+      <View className="flex-row items-center justify-between px-4 pt-4 pb-2.5">
+        <Text className="text-base font-bold" style={{ color: theme.primary }}>What's on your mind?</Text>
       </View>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={s.catRow}
+        contentContainerClassName="px-4 gap-4 pb-1"
       >
         {REST_CATS.map((cat) => (
-          <TouchableOpacity key={cat.label} style={s.catItem} activeOpacity={0.75}>
-            <View style={[s.catCircle, { backgroundColor: theme.primaryLight }]}>
-              <Text style={{ fontSize: 26 }}>{cat.emoji}</Text>
+          <TouchableOpacity key={cat.label} className="items-center w-16" activeOpacity={0.75}>
+            <View className="w-14 h-14 rounded-full items-center justify-center mb-1.5" style={{ backgroundColor: theme.primaryLight }}>
+              <Text className="text-[26px]">{cat.emoji}</Text>
             </View>
-            <Text style={[s.catLabel, { color: theme.primary }]}>{cat.label}</Text>
+            <Text className="text-[11px] font-semibold text-center leading-[14px]" style={{ color: theme.primary }}>{cat.label}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
 
       {/* Restaurant grid */}
-      <View style={s.sectionHeader}>
-        <Text style={[s.sectionTitle, { color: theme.primary }]}>Top Restaurants</Text>
-        <Text style={{ fontSize: 12, color: theme.accent, fontWeight: "600" }}>See all →</Text>
+      <View className="flex-row items-center justify-between px-4 pt-4 pb-2.5">
+        <Text className="text-base font-bold" style={{ color: theme.primary }}>Top Restaurants</Text>
+        <Text className="text-xs font-semibold" style={{ color: theme.accent }}>See all →</Text>
       </View>
-      <View style={s.grid}>
+      <View className="flex-row flex-wrap px-3 gap-3 pb-8">
         {RESTAURANTS.map((r) => (
           <RestaurantCard key={r.name} restaurant={r} theme={theme} />
         ))}
@@ -191,31 +205,42 @@ function RestaurantCard({
   theme: ZeptoTheme;
 }) {
   return (
-    <View style={[s.restCard, { width: CARD_WIDTH }]}>
+    <View
+      className="bg-white rounded-2xl overflow-hidden"
+      style={{
+        width: CARD_WIDTH,
+        shadowColor: "#000",
+        shadowOpacity: 0.07,
+        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 2 },
+        elevation: 2,
+      }}
+    >
       {/* Image placeholder */}
-      <View style={[s.restImg, { backgroundColor: restaurant.bg }]}>
-        <Text style={{ fontSize: 52 }}>{restaurant.emoji}</Text>
+      <View className="h-[130px] items-center justify-center relative" style={{ backgroundColor: restaurant.bg }}>
+        <Text className="text-[52px]">{restaurant.emoji}</Text>
         {/* Rating badge */}
-        <View style={[s.ratingBadge, { backgroundColor: theme.primary }]}>
-          <Text style={{ color: "white", fontSize: 10, fontWeight: "800" }}>
+        <View className="absolute top-2 left-2 rounded-lg px-1.5 py-[3px]" style={{ backgroundColor: theme.primary }}>
+          <Text className="text-white text-[10px] font-extrabold">
             ⭐ {restaurant.rating}
           </Text>
         </View>
       </View>
-      <View style={{ padding: 10 }}>
-        <Text style={{ fontSize: 13, fontWeight: "700", color: "#111827" }} numberOfLines={1}>
+      <View className="p-2.5">
+        <Text className="text-[13px] font-bold text-[#111827]" numberOfLines={1}>
           {restaurant.name}
         </Text>
-        <View style={s.restMeta}>
-          <Text style={{ fontSize: 11, color: "#6B7280" }}>🕐 {restaurant.time}</Text>
-          <Text style={{ fontSize: 11, color: "#6B7280" }}>·</Text>
-          <Text style={{ fontSize: 11, color: "#6B7280" }}>{restaurant.price}</Text>
+        <View className="flex-row items-center gap-1 mt-1 mb-2">
+          <Text className="text-[11px] text-[#6B7280]">🕐 {restaurant.time}</Text>
+          <Text className="text-[11px] text-[#6B7280]">·</Text>
+          <Text className="text-[11px] text-[#6B7280]">{restaurant.price}</Text>
         </View>
         <TouchableOpacity
-          style={[s.orderBtn, { borderColor: theme.primary }]}
+          className="border-[1.5px] rounded-lg py-1.5 items-center bg-white"
+          style={{ borderColor: theme.primary }}
           activeOpacity={0.8}
         >
-          <Text style={{ color: theme.primary, fontWeight: "800", fontSize: 12 }}>ORDER</Text>
+          <Text className="font-extrabold text-xs" style={{ color: theme.primary }}>ORDER</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -241,36 +266,36 @@ const GROCERIES = [
 
 function GroceryContent({ theme }: { theme: ZeptoTheme }) {
   return (
-    <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
+    <ScrollView showsVerticalScrollIndicator={false} className="flex-1 bg-white">
 
       {/* Delivery banner */}
-      <View style={[s.banner, { backgroundColor: theme.primaryLight }]}>
-        <Text style={{ fontSize: 22 }}>⚡</Text>
+      <View className="flex-row items-center gap-3 m-3.5 rounded-2xl p-3.5" style={{ backgroundColor: theme.primaryLight }}>
+        <Text className="text-[22px]">⚡</Text>
         <View>
-          <Text style={{ color: theme.primary, fontWeight: "800", fontSize: 15 }}>
+          <Text className="font-extrabold text-[15px]" style={{ color: theme.primary }}>
             Delivered in 10 minutes
           </Text>
-          <Text style={{ color: theme.accent, fontSize: 12, marginTop: 1 }}>
+          <Text className="text-xs mt-[1px]" style={{ color: theme.accent }}>
             Essentials at lightning speed
           </Text>
         </View>
       </View>
 
       {/* Category row */}
-      <View style={s.sectionHeader}>
-        <Text style={[s.sectionTitle, { color: theme.primary }]}>Shop by Category</Text>
+      <View className="flex-row items-center justify-between px-4 pt-4 pb-2.5">
+        <Text className="text-base font-bold" style={{ color: theme.primary }}>Shop by Category</Text>
       </View>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={s.catRow}
+        contentContainerClassName="px-4 gap-4 pb-1"
       >
         {GROCERY_CATS.map((cat) => (
-          <TouchableOpacity key={cat.label} style={s.catItem} activeOpacity={0.75}>
-            <View style={[s.catCircle, { backgroundColor: theme.primaryLight }]}>
-              <Text style={{ fontSize: 26 }}>{cat.emoji}</Text>
+          <TouchableOpacity key={cat.label} className="items-center w-16" activeOpacity={0.75}>
+            <View className="w-14 h-14 rounded-full items-center justify-center mb-1.5" style={{ backgroundColor: theme.primaryLight }}>
+              <Text className="text-[26px]">{cat.emoji}</Text>
             </View>
-            <Text style={[s.catLabel, { color: theme.primary }]} numberOfLines={2}>
+            <Text className="text-[11px] font-semibold text-center leading-[14px]" style={{ color: theme.primary }} numberOfLines={2}>
               {cat.label}
             </Text>
           </TouchableOpacity>
@@ -278,11 +303,11 @@ function GroceryContent({ theme }: { theme: ZeptoTheme }) {
       </ScrollView>
 
       {/* Product grid */}
-      <View style={s.sectionHeader}>
-        <Text style={[s.sectionTitle, { color: theme.primary }]}>Daily Essentials</Text>
-        <Text style={{ fontSize: 12, color: theme.accent, fontWeight: "600" }}>See all →</Text>
+      <View className="flex-row items-center justify-between px-4 pt-4 pb-2.5">
+        <Text className="text-base font-bold" style={{ color: theme.primary }}>Daily Essentials</Text>
+        <Text className="text-xs font-semibold" style={{ color: theme.accent }}>See all →</Text>
       </View>
-      <View style={s.grid}>
+      <View className="flex-row flex-wrap px-3 gap-3 pb-8">
         {GROCERIES.map((item) => (
           <GroceryCard key={item.name} item={item} theme={theme} />
         ))}
@@ -300,216 +325,41 @@ function GroceryCard({
 }) {
   const discount = Math.round(((item.mrp - item.price) / item.mrp) * 100);
   return (
-    <View style={[s.grocCard, { width: CARD_WIDTH }]}>
+    <View
+      className="bg-white rounded-2xl overflow-hidden"
+      style={{
+        width: CARD_WIDTH,
+        shadowColor: "#000",
+        shadowOpacity: 0.07,
+        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 2 },
+        elevation: 2,
+      }}
+    >
       {/* Image area */}
-      <View style={[s.grocImg, { backgroundColor: item.color }]}>
-        <Text style={{ fontSize: 52 }}>{item.emoji}</Text>
-        <View style={[s.discBadge, { backgroundColor: theme.badgeColor }]}>
-          <Text style={{ color: "white", fontSize: 9, fontWeight: "800" }}>{discount}% OFF</Text>
+      <View className="h-[130px] items-center justify-center relative" style={{ backgroundColor: item.color }}>
+        <Text className="text-[52px]">{item.emoji}</Text>
+        <View className="absolute top-2 left-2 rounded-md px-1.5 py-[3px]" style={{ backgroundColor: theme.badgeColor }}>
+          <Text className="text-white text-[9px] font-extrabold">{discount}% OFF</Text>
         </View>
       </View>
       {/* Info */}
-      <View style={{ padding: 10 }}>
-        <Text style={{ fontSize: 12, fontWeight: "600", color: "#374151", marginBottom: 4 }} numberOfLines={2}>
+      <View className="p-2.5">
+        <Text className="text-xs font-semibold text-[#374151] mb-1" numberOfLines={2}>
           {item.name}
         </Text>
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 8 }}>
-          <Text style={{ fontSize: 15, fontWeight: "800", color: "#111827" }}>₹{item.price}</Text>
-          <Text style={{ fontSize: 11, color: "#9CA3AF", textDecorationLine: "line-through" }}>₹{item.mrp}</Text>
+        <View className="flex-row items-center gap-1.5 mb-2">
+          <Text className="text-[15px] font-extrabold text-[#111827]">₹{item.price}</Text>
+          <Text className="text-[11px] text-[#9CA3AF] line-through">₹{item.mrp}</Text>
         </View>
         <TouchableOpacity
-          style={[s.addBtn, { borderColor: theme.primary }]}
+          className="border-[1.5px] rounded-lg py-1.5 items-center bg-white"
+          style={{ borderColor: theme.primary }}
           activeOpacity={0.8}
         >
-          <Text style={{ color: theme.primary, fontWeight: "800", fontSize: 13 }}>ADD</Text>
+          <Text className="font-extrabold text-[13px]" style={{ color: theme.primary }}>ADD</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-// ── Shared styles ─────────────────────────────────────────────────────────────
-
-const s = StyleSheet.create({
-  // Header
-  deliveryRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    marginBottom: 24,
-  },
-  walletBadge: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1.5,
-    borderRadius: 100,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    gap: 5,
-  },
-  walletIcon: {
-    width: 18,
-    height: 18,
-    borderRadius: 4,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  avatar: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: "rgba(255,255,255,0.2)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  // Search
-  searchRow: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  searchBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: "white",
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: 8,
-    shadowColor: "#000",
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-
-  // Sections
-  banner: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    margin: 14,
-    borderRadius: 14,
-    padding: 14,
-  },
-  sectionHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 10,
-  },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: "700",
-  },
-
-  // Categories
-  catRow: {
-    paddingHorizontal: 16,
-    gap: 16,
-    paddingBottom: 4,
-  },
-  catItem: {
-    alignItems: "center",
-    width: 64,
-  },
-  catCircle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 6,
-  },
-  catLabel: {
-    fontSize: 11,
-    fontWeight: "600",
-    textAlign: "center",
-    lineHeight: 14,
-  },
-
-  // Grid
-  grid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    paddingHorizontal: 12,
-    gap: 12,
-    paddingBottom: 32,
-  },
-
-  // Restaurant card
-  restCard: {
-    backgroundColor: "white",
-    borderRadius: 16,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOpacity: 0.07,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  restImg: {
-    height: 130,
-    alignItems: "center",
-    justifyContent: "center",
-    position: "relative",
-  },
-  ratingBadge: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    borderRadius: 8,
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-  },
-  restMeta: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    marginTop: 4,
-    marginBottom: 8,
-  },
-  orderBtn: {
-    borderWidth: 1.5,
-    borderRadius: 8,
-    paddingVertical: 6,
-    alignItems: "center",
-    backgroundColor: "white",
-  },
-
-  // Grocery card
-  grocCard: {
-    backgroundColor: "white",
-    borderRadius: 16,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOpacity: 0.07,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  grocImg: {
-    height: 130,
-    alignItems: "center",
-    justifyContent: "center",
-    position: "relative",
-  },
-  discBadge: {
-    position: "absolute",
-    top: 8,
-    left: 8,
-    borderRadius: 6,
-    paddingHorizontal: 6,
-    paddingVertical: 3,
-  },
-  addBtn: {
-    borderWidth: 1.5,
-    borderRadius: 8,
-    paddingVertical: 6,
-    alignItems: "center",
-    backgroundColor: "white",
-  },
-});
