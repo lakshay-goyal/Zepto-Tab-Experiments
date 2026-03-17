@@ -1,15 +1,15 @@
 import { useState } from "react";
 import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
   Dimensions,
+  ScrollView,
   StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ZeptoTabBar, { ZeptoTab, ZeptoTheme, THEMES } from "../components/ZeptoTabBar";
+import ZeptoTabBar, { THEMES, ZeptoTab, ZeptoTheme } from "../components/ZeptoTabBar";
 
 const { width } = Dimensions.get("window");
 const CARD_WIDTH = (width - 48) / 2;
@@ -18,14 +18,14 @@ const CARD_WIDTH = (width - 48) / 2;
 
 const TABS: ZeptoTab[] = [
   {
-    id:    "restaurants",
+    id: "restaurants",
     label: "Restaurants",
-    icon:  <Text style={{ fontSize: 16 }}>🍽️</Text>,
+    icon: <Text style={{ fontSize: 16 }}>🍽️</Text>,
   },
   {
-    id:    "grocery",
+    id: "grocery",
     label: "Grocery",
-    icon:  <Text style={{ fontSize: 16 }}>🛒</Text>,
+    icon: <Text style={{ fontSize: 16 }}>🛒</Text>,
   },
 ];
 
@@ -127,10 +127,10 @@ const REST_CATS = [
 ];
 
 const RESTAURANTS = [
-  { emoji: "🍔", name: "The Burger Lab",  rating: 4.5, time: "25 min", price: "₹150 for two",  bg: "#E8F5EE" },
-  { emoji: "🍕", name: "Pizza Palace",    rating: 4.3, time: "30 min", price: "₹200 for two",  bg: "#FFF0F0" },
-  { emoji: "🍜", name: "Wok & Roll",      rating: 4.6, time: "20 min", price: "₹120 for two",  bg: "#FFF8E1" },
-  { emoji: "🥗", name: "Green Bowl",      rating: 4.7, time: "15 min", price: "₹180 for two",  bg: "#E8F5EE" },
+  { emoji: "🍔", name: "The Burger Lab", rating: 4.5, time: "25 min", price: "₹150 for two", bg: "#E8F5EE" },
+  { emoji: "🍕", name: "Pizza Palace", rating: 4.3, time: "30 min", price: "₹200 for two", bg: "#FFF0F0" },
+  { emoji: "🍜", name: "Wok & Roll", rating: 4.6, time: "20 min", price: "₹120 for two", bg: "#FFF8E1" },
+  { emoji: "🥗", name: "Green Bowl", rating: 4.7, time: "15 min", price: "₹180 for two", bg: "#E8F5EE" },
 ];
 
 function RestaurantContent({ theme }: { theme: ZeptoTheme }) {
@@ -233,10 +233,10 @@ const GROCERY_CATS = [
 ];
 
 const GROCERIES = [
-  { emoji: "🥛", name: "Fresh Milk 1L",   price: 68,  mrp: 72,  color: "#EEF2FF" },
-  { emoji: "🥚", name: "Farm Eggs 12pc",  price: 89,  mrp: 105, color: "#FFF8E1" },
-  { emoji: "🍅", name: "Tomatoes 500g",   price: 35,  mrp: 45,  color: "#FFF0F0" },
-  { emoji: "🧀", name: "Cheese Slice",    price: 120, mrp: 145, color: "#FFFDE7" },
+  { emoji: "🥛", name: "Fresh Milk 1L", price: 68, mrp: 72, color: "#EEF2FF" },
+  { emoji: "🥚", name: "Farm Eggs 12pc", price: 89, mrp: 105, color: "#FFF8E1" },
+  { emoji: "🍅", name: "Tomatoes 500g", price: 35, mrp: 45, color: "#FFF0F0" },
+  { emoji: "🧀", name: "Cheese Slice", price: 120, mrp: 145, color: "#FFFDE7" },
 ];
 
 function GroceryContent({ theme }: { theme: ZeptoTheme }) {
@@ -337,7 +337,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 16,
-    marginBottom: 12,
+    marginBottom: 24,
   },
   walletBadge: {
     flexDirection: "row",
